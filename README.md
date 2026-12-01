@@ -30,6 +30,7 @@ Bu projede Brezilya'daki Olist e-ticaret pazaryerine ait, herkese açık ve anon
 | `sql/02_veriyi_tanima.sql` | Veriyi tanıma ve veri kalitesi kontrolleri |
 | `sql/03_bekleyen_siparisler.sql` | Teslim edilmemiş siparişler için gecikmeye göre öncelik raporu |
 | `sql/04_teslimat_ve_memnuniyet.sql` | Teslimat gecikmesinin müşteri puanına etkisi |
+| `sql/05_satis_performansi.sql` | Aylık satışlar, kategori cirosu ve ortalama sipariş tutarı |
 
 ## Veriyi Tanıma: İlk Bulgular
 
