@@ -34,7 +34,7 @@ Bu projede Brezilya'daki Olist e-ticaret pazaryerine ait, herkese açık ve anon
 
 ## Veriyi Tanıma: İlk Bulgular
 
-- Siparişlerin %97'si teslim edilmiş. Teslimat analizinde yalnızca teslim edilen siparişler kullanılacak.
+- Siparişlerin %97'si teslim edilmiş. Teslimat analizinde yalnızca teslim edilen siparişler kullanıldı.
 - 96.096 benzersiz müşteri var; bunların 2.997'si birden fazla sipariş vermiş (%3,1). Tekrar alım oranı düşük.
 - Siparişlerin %90,1'i tek ürünlü.
 - Ödemelerin %73,9'u kredi kartıyla, %19,0'u boleto ile yapılmış. Kredi kartında ortalama taksit 3,5.
@@ -53,12 +53,19 @@ Bu projede Brezilya'daki Olist e-ticaret pazaryerine ait, herkese açık ve anon
 - Geç teslimlerde yorumların %53,7'si 1 puan; zamanında teslimlerde bu oran %6,6.
 - Gecikme uzadıkça ortalama puan düşüyor: 1-5 gün geç 2,99, 6-15 gün geç 1,75, 15 günden fazla geç 1,73.
 
+## Satış Performansı
+
+- 2016'da çok az sipariş var; düzenli veri Ocak 2017 – Ağustos 2018 arasında.
+- En yüksek ay Kasım 2017: 7.289 sipariş, 987.765 BRL ciro.
+- En çok ciroyu health_beauty (1.233.132 BRL) getiriyor. En çok sipariş alan bed_bath_table (9.272 sipariş) ciroda 3. sırada.
+- Teslim edilen 96.478 siparişte ortalama sipariş tutarı 137,04 BRL.
+
 ## Veri Kalitesi Notları
 
 - Sipariş kalemleri ve ödemeler tablolarında bir sipariş birden fazla satırda geçebiliyor. Sipariş sayarken `COUNT(DISTINCT order_id)` kullanıldı.
 - Ürün satırı olmayan 775 siparişin 767'si iptal edilmiş ya da stokta olmayan siparişler.
 - 610 ürünün kategorisi boş.
-- 8 sipariş teslim edilmiş görünüyor ama teslim tarihi boş; teslimat analizinde dışarıda bırakılacak.
+- 8 sipariş teslim edilmiş görünüyor ama teslim tarihi boş; teslimat analizinde dışarıda bırakıldı.
 - 1 teslim edilmiş siparişin ödeme kaydı yok.
 
 ## Projeyi Çalıştırma
