@@ -31,6 +31,7 @@ Bu projede Brezilya'daki Olist e-ticaret pazaryerine ait, herkese açık ve anon
 | `sql/03_bekleyen_siparisler.sql` | Teslim edilmemiş siparişler için gecikmeye göre öncelik raporu |
 | `sql/04_teslimat_ve_memnuniyet.sql` | Teslimat gecikmesinin müşteri puanına etkisi |
 | `sql/05_satis_performansi.sql` | Aylık satışlar, kategori cirosu ve ortalama sipariş tutarı |
+| `sql/06_churn_analizi.sql` | Kaybedilen müşteri (churn) oranı, tekrar alım ve ilk siparişteki teslimatın geri dönüşle ilişkisi |
 
 ## Veriyi Tanıma: İlk Bulgular
 
@@ -59,6 +60,14 @@ Bu projede Brezilya'daki Olist e-ticaret pazaryerine ait, herkese açık ve anon
 - En yüksek ay Kasım 2017: 7.289 sipariş, 987.765 BRL ciro.
 - En çok ciroyu health_beauty (1.233.132 BRL) getiriyor. En çok sipariş alan bed_bath_table (9.272 sipariş) ciroda 3. sırada.
 - Teslim edilen 96.478 siparişte ortalama sipariş tutarı 137,04 BRL.
+
+## Churn Analizi
+
+- Teslim edilmiş siparişi olan 93.358 müşterinin 90.557'si yalnızca 1 kez sipariş vermiş; müşteri başına ortalama 1,03 sipariş.
+- Son siparişinden sonra 180 günden uzun süre alışveriş yapmayan müşteri kaybedilmiş (churn) sayıldı. Bu tanıma göre müşterilerin %59,1'i kaybedilmiş.
+- 180 günlük eşik veriyle kontrol edildi: Tekrar alışveriş yapan 2.565 müşterinin yarısı ilk 41 gün içinde, %81,2'si ilk 180 gün içinde geri dönmüş. Bu nedenle 180 günü geçen müşterinin geri dönme ihtimali düşük kabul edildi.
+- İlk siparişi geç teslim edilen müşterilerde 180 gün içinde tekrar alım %2,4, zamanında teslim edilenlerde %2,8. İki oran farkı için yapılan z testinde fark anlamlı bulunmadı (z = -1,43; alfa = 0,05).
+- Geç teslim edilen siparişlerde müşteri puanı belirgin şekilde düşük (2,27'ye karşı 4,29). Ancak ilk siparişi geç teslim edilen müşterilerin tekrar alım oranı, zamanında teslim edilenlerden anlamlı şekilde farklı değil.
 
 ## Veri Kalitesi Notları
 
