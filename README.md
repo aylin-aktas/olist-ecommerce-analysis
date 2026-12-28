@@ -2,7 +2,7 @@
 
 > **Durum:** Devam ediyor
 
-**English summary:** SQL Server analysis of ~100k orders from Olist, a Brazilian e-commerce marketplace (2016–2018). The project explores sales performance, delivery delays and their effect on customer satisfaction.
+**English summary:** SQL Server analysis of ~100k orders from Olist, a Brazilian e-commerce marketplace (2016–2018). The project explores sales performance, delivery delays and their effect on customer satisfaction. It also covers churn, RFM segments, cohort retention and customer lifetime value (CLV).
 
 ## Proje Hakkında
 
@@ -33,6 +33,8 @@ Bu projede Brezilya'daki Olist e-ticaret pazaryerine ait, herkese açık ve anon
 | `sql/05_satis_performansi.sql` | Aylık satışlar, kategori cirosu ve ortalama sipariş tutarı |
 | `sql/06_churn_analizi.sql` | Kaybedilen müşteri (churn) oranı, tekrar alım ve ilk siparişteki teslimatın geri dönüşle ilişkisi |
 | `sql/07_rfm_segmentasyonu.sql` | RFM puanları ile müşteri segmentasyonu ve segmentlerin ciro payı |
+| `sql/08_kohort_analizi.sql` | İlk alışveriş ayına göre müşterilerin sonraki aylarda tekrar alışveriş oranı |
+| `sql/09_clv_analizi.sql` | Müşteri başına ortalama harcama (CLV) ve segmentlere göre karşılaştırma |
 
 ## Veriyi Tanıma: İlk Bulgular
 
@@ -68,17 +70,35 @@ Bu projede Brezilya'daki Olist e-ticaret pazaryerine ait, herkese açık ve anon
 - Son siparişinden sonra 180 günden uzun süre alışveriş yapmayan müşteri kaybedilmiş (churn) sayıldı. Bu tanıma göre müşterilerin %59,1'i kaybedilmiş.
 - 180 günlük eşik veriyle kontrol edildi: Tekrar alışveriş yapan 2.565 müşterinin yarısı ilk 41 gün içinde, %81,2'si ilk 180 gün içinde geri dönmüş. Bu nedenle 180 günü geçen müşterinin geri dönme ihtimali düşük kabul edildi.
 - İlk siparişi geç teslim edilen müşterilerde 180 gün içinde tekrar alım %2,4, zamanında teslim edilenlerde %2,8. İki oran farkı için yapılan z testinde fark anlamlı bulunmadı (z = -1,43; alfa = 0,05).
-- Geç teslim edilen siparişlerde müşteri puanı belirgin şekilde düşük (2,27'ye karşı 4,29). Ancak ilk siparişi geç teslim edilen müşterilerin tekrar alım oranı, zamanında teslim edilenlerden anlamlı şekilde farklı değil.
 
 ## RFM Segmentasyonu
 
-Müşterileri üç soruya göre puanladım: En son ne zaman alışveriş yaptı (R)? Kaç kez alışveriş yaptı (F)? Toplam ne kadar harcadı (M)? Puanlara göre müşterileri gruplara ayırdım. Gruplar, yaygın kullanılan bir RFM şablonundan Olist'e uyarlandı ([rfm R paketi](https://cloud.r-project.org/web/packages/rfm/vignettes/rfm-introduction.html)).
+Müşterileri son alışveriş zamanı (R), alışveriş sayısı (F) ve toplam harcamaya (M) göre gruplara ayırdım. Gruplar, yaygın kullanılan bir RFM şablonundan Olist'e uyarlandı ([rfm R paketi](https://cloud.r-project.org/web/packages/rfm/vignettes/rfm-introduction.html)).
 
 - Müşterilerin neredeyse tamamı (93.358 müşterinin 90.793'ü) yalnızca bir kez alışveriş yapmış. Bu yüzden müşterileri alışveriş sayısına göre puanlamak yerine "bir kez alan" ve "tekrar alan" diye ikiye ayırdım.
 - Ciroyu en çok getiren grup, bir kez yüksek tutarda alışveriş yapıp bir daha gelmeyen müşteriler. Bu müşteriler toplam müşterilerin %22,3'ü ama cironun %42,2'sini getiriyor. Ortalama 335 gündür alışveriş yapmıyorlar.
 - Son birkaç ay içinde bir kez yüksek tutarda alışveriş yapan müşteriler, müşterilerin %15,6'sı ve cironun %29,3'ü. Bu müşteriler yakın zamanda geldiği için ikinci kez alışveriş yapmaya teşvik edilebilir.
-- Düzenli alışveriş yapan, yani sadık müşteri sayısı çok az. Tekrar alışveriş yapan müşteriler toplam müşterilerin %3'ünden az, cirodaki payları da %5 civarında.
-  
+- Tekrar alışveriş yapan müşteriler toplam müşterilerin %3'ünden az, cirodaki payları da %5 civarında.
+
+## Kohort Analizi
+
+Müşterileri ilk alışveriş yaptıkları aya göre grupladım ve sonraki aylarda yüzde kaçının tekrar alışveriş yaptığına baktım. 2016'da çok az müşteri olduğu için 2017'den başladım.
+
+- Tekrar alışveriş oranı bütün gruplarda ve bütün aylarda %1'in altında.
+- En yüksek oran %0,72. Ekim 2017'de ilk alışverişini yapan 4.328 müşterinin 31'i bir sonraki ay tekrar alışveriş yapmış.
+- En çok yeni müşteri Kasım 2017'de gelmiş (7.060). Bir sonraki ay bu müşterilerin %0,57'si tekrar alışveriş yapmış.
+- İlk alışverişle aynı ay içinde yapılan tekrar alışverişler bu oranlara dahil edilmedi.
+
+## CLV Analizi
+
+CLV'yi ortalama alışveriş tutarı ile müşteri başına alışveriş sayısını çarparak hesapladım. Hesaplamada müşterilerin veri setindeki geçmiş alışverişlerini kullandım.
+
+- Müşteri başına ortalama harcama 141,62 BRL.
+- Tekrar alışveriş yapanlarda 264,69 BRL, bir kez alışveriş yapanlarda 138,14 BRL.
+- Tekrar alışveriş yapanlar her alışverişte ortalama 125,31 BRL harcamış. Alışveriş sayıları fazla olduğu için toplam harcamaları daha yüksek.
+- En çok harcayan %20'lik grup cironun %56,6'sını getiriyor.
+- Yakın zamanda bir kez yüksek tutarda alışveriş yapan müşterilere ikinci alışveriş için kupon ya da hatırlatma gönderilebilir.
+
 ## Veri Kalitesi Notları
 
 - Sipariş kalemleri ve ödemeler tablolarında bir sipariş birden fazla satırda geçebiliyor. Sipariş sayarken `COUNT(DISTINCT order_id)` kullanıldı.
