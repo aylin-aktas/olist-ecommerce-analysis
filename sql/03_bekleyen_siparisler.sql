@@ -1,6 +1,6 @@
 /* =====================================================================
    03_bekleyen_siparisler.sql
-   İş sorusu : Henüz teslim edilmemiş siparişlerden hangilerine öncelik
+   Soru      : Henüz teslim edilmemiş siparişlerden hangilerine öncelik
                verilmeli? (Operasyon ekibi için "bekleyen işler" raporu)
 
    Referans tarihi:
