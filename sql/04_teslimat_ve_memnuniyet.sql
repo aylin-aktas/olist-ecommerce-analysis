@@ -1,6 +1,6 @@
 /* =====================================================================
    04_teslimat_ve_memnuniyet.sql
-   İş sorusu : Teslimat gecikmesi müşteri memnuniyetini etkiliyor mu?
+   Soru      : Teslimat gecikmesi müşteri memnuniyetini etkiliyor mu?
 
    Sadece teslim edilen ve teslim tarihi olan siparişler alındı.
    Geç teslim: söz verilen günden sonra teslim edilen sipariş
