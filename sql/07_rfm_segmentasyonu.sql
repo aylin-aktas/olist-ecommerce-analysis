@@ -1,6 +1,6 @@
 /* =====================================================================
    07_rfm_segmentasyonu.sql
-   İş sorusu : Müşteriler son alışveriş zamanı, alışveriş sayısı ve
+   Soru      : Müşteriler son alışveriş zamanı, alışveriş sayısı ve
                harcamalarına göre hangi gruplara ayrılıyor? Cironun
                ne kadarını hangi grup getiriyor?
    Sonuç     : Cironun %42,2'si bir kez yüksek tutarda alışveriş yapıp
