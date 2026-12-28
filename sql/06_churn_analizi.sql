@@ -1,6 +1,6 @@
 /* =====================================================================
 	06_churn_analizi.sql
-	İş sorusu : Müşterilerin ne kadarı tekrar alışveriş yapmadan
+	Soru      : Müşterilerin ne kadarı tekrar alışveriş yapmadan
 				kaybedilmiş? İlk siparişteki teslimat, müşterinin
 				geri dönmesiyle ilişkili mi?
 	Sonuç :		Müşterilerin %59,1'i kaybedilmiş. İlk siparişteki geç
