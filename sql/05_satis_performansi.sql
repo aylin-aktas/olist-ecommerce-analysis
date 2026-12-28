@@ -1,6 +1,6 @@
 /* =====================================================================
    05_satis_performansi.sql
-   İş sorusu : Satışlar zaman içinde nasıl değişmiş, hangi kategoriler
+   Soru      : Satışlar zaman içinde nasıl değişmiş, hangi kategoriler
                öne çıkıyor?
 
    Sadece teslim edilen siparişler alındı.
