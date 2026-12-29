@@ -20,7 +20,6 @@ Bu projede Brezilya'daki Olist e-ticaret pazaryerine ait, herkese açık ve anon
 ## Araçlar
 
 - SQL Server / SSMS (T-SQL)
-- Power BI (planlanıyor)
 
 ## Proje Yapısı
 
